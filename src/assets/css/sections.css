@@ -1,0 +1,13 @@
+/* ==========================================================================
+   Webket — sections.css
+   Placeholder sections (Trusted By, Services, Products, Portfolio, Why Webket, FAQs, Footer).
+   Each gets replaced by its real design, one at a time, with its own CSS file.
+   Sections follow each other flat (never overlapping). Right after the hero comes a softer "dusk" dark, not bright ivory.
+   ========================================================================== */
+
+.ph { min-height: 70svh; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; } /* minmax(0,…) keeps wide children from stretching the page */
+.ph__inner { text-align: center; }
+.ph__inner h2 { font-size: clamp(30px, 4.4vw, 52px); margin: 10px 0 14px; }
+.ph__inner p { margin-inline: auto; }
+.ph__tag { display: inline-block; margin-top: 22px; padding: 7px 14px; border-radius: var(--r-pill); font-size: 12px; border: 1px dashed currentColor; opacity: 0.45; }
+

@@ -1,0 +1,187 @@
+/* ==========================================================================
+   Webket — services.css
+   "One team. Every craft." One screen, held in the hand:
+     header (tight)  →  tab row (the six services)  →  ONE big wrapper holding the details (floating, no cards)
+     on one side and the preview screen on the other.
+   The tabs, the preview scene and the details always change together. It auto-advances while in view (motion
+   allowed), and is a real tablist (click / arrow keys). Layout is logical (mirrors in RTL); the illustrations
+   inside the preview use physical left/top on purpose. Gold: the headline's last words, the progress line,
+   the number and the button only.
+   ========================================================================== */
+
+.services {
+  position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-block: clamp(70px, 8.2svh, 76px); /* top = bottom */
+}
+.services > .wrap { position: relative; z-index: 1; }
+.services__bg { position: absolute; inset: 0; pointer-events: none; }
+.services__bg::before { /* dot matrix, strongest behind the preview */
+  content: ""; position: absolute; inset: 0; opacity: 0.55;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.11) 1px, transparent 1.4px) 0 0 / 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 55% at 36% 66%, #000, transparent); mask-image: radial-gradient(ellipse 70% 55% at 36% 66%, #000, transparent);
+}
+.services__bg::after { content: ""; position: absolute; inset-inline-start: -10%; inset-block-start: 25%; width: 55%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(214, 178, 94, 0.09), transparent); }
+
+
+/* Header: three lines, close together */
+.services__head { margin-bottom: clamp(14px, 2.2svh, 22px); }
+.services__head h2 { font-size: clamp(27px, 3.7vw, 46px); line-height: 1.08; margin: 6px 0 4px; }
+.services__head .lead { margin: 0; font-size: clamp(14px, 1.25vw, 16px); }
+
+/* ---------- Tabs: the six services, above the flow ---------- */
+.tabs { display: flex; flex-wrap: nowrap; gap: 8px; margin-bottom: clamp(12px, 2svh, 18px); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: 8px; flex: 1 0 auto; min-width: 124px;
+  height: 46px; padding-inline: 12px; border-radius: 16px; font-size: 14px; font-weight: 600; white-space: nowrap;
+  color: rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-dark);
+  transition: color 0.3s, background 0.3s, border-color 0.3s, transform 0.3s var(--ease);
+}
+.tab .n { font-size: 11px; opacity: 0.55; }
+.tab .t { white-space: nowrap; }
+.tab:hover { color: rgba(255, 255, 255, 0.9); background: rgba(255, 255, 255, 0.07); }
+.tab.is-active { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: rgba(214, 178, 94, 0.45); }
+.tab .bar { position: absolute; inset-inline: 0; bottom: 0; height: 2px; pointer-events: none; }
+.tab .bar::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 0; background: var(--gold-2); }
+.services.is-playing .tab.is-active .bar::after { animation: fill var(--dur, 6s) linear forwards; }
+@keyframes fill { to { width: 100%; } }
+
+/* ---------- Preview screen (shorter: 16:9) ---------- */
+.stage {
+  position: relative; z-index: 2; width: 100%; aspect-ratio: 16 / 10; border-radius: var(--r-xl); overflow: hidden; isolation: isolate;
+  background: linear-gradient(160deg, #262624, #161615); border: 1px solid var(--line-dark);
+  box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9), 28px 0 60px -20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+[dir="rtl"] .stage { box-shadow: 0 40px 80px -30px rgba(0, 0, 0, 0.9), -28px 0 60px -20px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+.stage::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1.4px) 0 0 / 22px 22px; -webkit-mask-image: radial-gradient(circle at 50% 50%, #000, transparent 85%); mask-image: radial-gradient(circle at 50% 50%, #000, transparent 85%); }
+.stage::after { content: ""; position: absolute; inset-inline-end: -20%; inset-block-start: -30%; width: 60%; aspect-ratio: 1; z-index: -1; background: radial-gradient(closest-side, rgba(214, 178, 94, 0.16), transparent); }
+.stage__tag { position: absolute; z-index: 3; inset-block-start: 14px; inset-inline-start: 14px; display: flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: var(--r-pill); font-size: 12px; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line-dark); }
+.stage__tag b { color: var(--gold-2); font-weight: 600; }
+
+.sc { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateY(16px) scale(0.97); transition: opacity 0.55s ease, transform 0.7s var(--ease), visibility 0.55s; }
+.sc.is-active { opacity: 1; visibility: visible; transform: none; }
+.sc:not(.is-active) * { animation-play-state: paused !important; }
+.sc i, .sc svg { position: absolute; display: block; }
+@keyframes bob { to { transform: translateY(-7px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes turn { to { rotate: 374deg; } }
+@keyframes grow { from { transform: scaleY(0.35); } to { transform: scaleY(1); } }
+@keyframes type { from { width: 8%; } to { width: var(--w); } }
+
+/* Branding: a monogram, a palette, guideline lines */
+.b-ring { left: 10%; top: 12%; width: 36%; aspect-ratio: 1; border-radius: 50%; border: 1px dashed rgba(255, 255, 255, 0.22); animation: spin 26s linear infinite; }
+.sc i.b-disc { left: 13%; top: 17.3%; width: 30%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 30% 22%, #3a3a37, #131312); border: 1.5px solid rgba(214, 178, 94, 0.7); box-shadow: 0 0 0 10px rgba(214, 178, 94, 0.06), 0 26px 50px -22px #000; }
+.b-disc b { font-size: clamp(30px, 4.6vw, 56px); font-weight: 700; letter-spacing: -0.03em; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding: 0.08em; }
+.b-chip { width: 10%; aspect-ratio: 1; border-radius: 14px; animation: bob 5s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.b-chip.c1 { left: 56%; top: 20%; background: #101010; border: 1px solid rgba(255, 255, 255, 0.28); }
+.b-chip.c2 { left: 68%; top: 20%; background: #f3efe6; --d: -1s; }
+.b-chip.c3 { left: 56%; top: 46%; background: var(--gold-grad); --d: -2s; }
+.b-chip.c4 { left: 68%; top: 46%; background: #6e6e69; --d: -3s; }
+.b-line { height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.16); }
+.b-line.l1 { left: 56%; top: 74%; width: 24%; } .b-line.l2 { left: 56%; top: 81%; width: 17%; opacity: 0.7; } .b-line.l3 { left: 56%; top: 88%; width: 21%; opacity: 0.5; }
+
+/* Software: an app window with typing code and a growing chart */
+.w-win { left: 9%; top: 16%; width: 82%; height: 66%; border-radius: 18px; overflow: hidden; background: #1b1b1a; border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 30px 60px -30px #000; }
+.w-bar { left: 0; top: 0; right: 0; height: 13%; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+.w-bar::before { content: ""; position: absolute; left: 14px; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, 0.25); box-shadow: 13px 0 rgba(255, 255, 255, 0.25), 26px 0 rgba(255, 255, 255, 0.25); translate: 0 -50%; }
+.w-side { left: 0; top: 13%; bottom: 0; width: 20%; border-right: 1px solid rgba(255, 255, 255, 0.08); background: rgba(255, 255, 255, 0.025); }
+.w-win u { position: absolute; display: block; text-decoration: none; border-radius: 4px; background: rgba(255, 255, 255, 0.24); }
+.w-win u.ln { left: 26%; height: 7px; animation: type 3.4s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.w-win u.bar { bottom: 8%; width: 6.5%; height: var(--h); transform-origin: bottom; border-radius: 4px 4px 0 0; background: rgba(255, 255, 255, 0.3); animation: grow 3s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.w-win u.bar.hot { background: var(--gold-grad); }
+
+/* Graphics: shapes + a bezier with handles */
+.g-circle { left: 15%; top: 24%; width: 30%; aspect-ratio: 1; border-radius: 50%; background: var(--gold-grad); animation: bob 6s ease-in-out infinite alternate; }
+.g-square { left: 34%; top: 33%; width: 27%; aspect-ratio: 1; border-radius: 22px; border: 2px solid rgba(255, 255, 255, 0.75); rotate: 14deg; animation: turn 16s linear infinite; }
+.g-tri { left: 58%; top: 20%; width: 26%; aspect-ratio: 1; clip-path: polygon(50% 6%, 96% 92%, 4% 92%); background: linear-gradient(160deg, #66665f, #2c2c2a); animation: bob 5s ease-in-out infinite alternate -2s; }
+.sc svg.g-path { left: 10%; top: 62%; width: 80%; height: 26%; overflow: visible; }
+
+/* Motion & video: a frame, a playhead, keyframes */
+.m-frame { left: 9%; top: 15%; width: 82%; height: 50%; border-radius: 18px; overflow: hidden; background: radial-gradient(60% 80% at 72% 28%, rgba(214, 178, 94, 0.28), transparent), linear-gradient(150deg, #282826, #141413); border: 1px solid rgba(255, 255, 255, 0.14); }
+.m-frame::after { content: ""; position: absolute; left: 50%; top: 50%; width: 58px; height: 58px; translate: -50% -50%; border-radius: 50%; background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.4); }
+.m-frame::before { content: ""; position: absolute; z-index: 1; left: 50%; top: 50%; translate: -35% -50%; border-left: 15px solid #fff; border-top: 9px solid transparent; border-bottom: 9px solid transparent; }
+.m-sheen { left: -30%; top: 0; width: 30%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.1), transparent); animation: sheen 4.2s ease-in-out infinite; }
+@keyframes sheen { to { left: 110%; } }
+.m-track { left: 9%; top: 75%; width: 82%; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.12); }
+.m-fill { left: 9%; top: 75%; width: 0; height: 6px; border-radius: 3px; background: var(--gold-grad); animation: play 6s linear infinite; }
+@keyframes play { to { width: 82%; } }
+.m-key { top: 83%; width: 9px; height: 9px; rotate: 45deg; background: rgba(255, 255, 255, 0.5); }
+.m-key.k1 { left: 22%; } .m-key.k2 { left: 38%; background: var(--gold-2); } .m-key.k3 { left: 56%; } .m-key.k4 { left: 74%; }
+
+/* Presentations: a fanned deck, the front slide with a title and bars */
+.p-slide { width: 58%; aspect-ratio: 16 / 10; border-radius: 14px; background: linear-gradient(160deg, #2b2b29, #1a1a19); border: 1px solid rgba(255, 255, 255, 0.14); box-shadow: 0 26px 50px -26px #000; }
+.p-slide.s1 { left: 8%; top: 14%; rotate: -9deg; opacity: 0.45; }
+.p-slide.s2 { left: 17%; top: 22%; rotate: -3deg; opacity: 0.75; }
+.p-slide.s3 { left: 27%; top: 30%; rotate: 2deg; overflow: hidden; animation: bob 6s ease-in-out infinite alternate; }
+.p-slide i { border-radius: 3px; }
+.p-t { left: 8%; top: 14%; width: 34%; height: 9%; background: var(--gold-grad); }
+.p-l { left: 8%; height: 5%; background: rgba(255, 255, 255, 0.2); } .p-l.a { top: 32%; width: 44%; } .p-l.b { top: 44%; width: 36%; opacity: 0.7; }
+.p-b { bottom: 10%; width: 8%; height: var(--h); transform-origin: bottom; background: rgba(255, 255, 255, 0.3); animation: grow 3.2s ease-in-out infinite alternate; animation-delay: var(--d, 0s); }
+.p-b.hot { background: var(--gold-grad); }
+
+/* Print: a flyer, a business card, crop marks */
+.sc--print::before { content: ""; position: absolute; inset: 9% 7%; border: 1px dashed rgba(255, 255, 255, 0.14); border-radius: 8px; }
+.r-paper { left: 16%; top: 15%; width: 36%; height: 68%; border-radius: 6px; rotate: -6deg; overflow: hidden; background: #efeadf; box-shadow: 0 26px 50px -22px #000; }
+.r-paper i { border-radius: 2px; } .r-head { left: 0; top: 0; right: 0; height: 30%; background: #181817; }
+.r-ink { left: 12%; height: 4%; background: rgba(24, 24, 23, 0.45); } .r-ink.a { top: 42%; width: 70%; } .r-ink.b { top: 52%; width: 56%; } .r-ink.c { top: 62%; width: 64%; } .r-ink.d { top: 76%; width: 30%; background: var(--gold-3); }
+.r-card { left: 46%; top: 38%; width: 40%; aspect-ratio: 1.75; border-radius: 10px; rotate: 7deg; background: linear-gradient(150deg, #2e2e2c, #121211); border: 1px solid rgba(214, 178, 94, 0.5); box-shadow: 0 26px 50px -22px #000; animation: bob 6s ease-in-out infinite alternate; }
+.r-card::before { content: ""; position: absolute; left: 10%; top: 16%; width: 14%; aspect-ratio: 1; border-radius: 50%; background: var(--gold-grad); }
+.r-card::after { content: ""; position: absolute; left: 10%; bottom: 18%; width: 46%; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.35); box-shadow: 0 -12px 0 -1px rgba(255, 255, 255, 0.18); }
+
+/* ---------- Details (floating text), tags and the Explore button ---------- */
+.info__panels { position: relative; z-index: 1; display: grid; width: 100%; min-width: 0; }
+.info__p { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transform: translateY(12px); transition: opacity 0.4s ease, transform 0.6s var(--ease), visibility 0.4s; }
+.info__p.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0.12s; }
+.info__n { display: block; margin-bottom: 8px; font-size: 12px; letter-spacing: 0.12em; color: var(--gold-2); }
+.info__p h3 { font-size: clamp(22px, 2.5vw, 34px); line-height: 1.1; margin-bottom: 10px; }
+.info__p p { margin-bottom: 14px; max-width: 44ch; font-size: clamp(13.5px, 1.15vw, 15px); font-weight: 300; color: var(--text-on-dark-soft); }
+.tags { display: flex; flex-wrap: nowrap; gap: 7px; margin-bottom: 16px; overflow-x: auto; overflow-y: hidden; padding-bottom: 6px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.22) transparent; overscroll-behavior-x: contain; }
+.tags li { flex: none; white-space: nowrap; padding: 5px 12px; border-radius: var(--r-pill); font-size: 12px; color: rgba(255, 255, 255, 0.72); background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-dark); }
+/* The Explore button: a real, obvious button (gold-tinted glass, white text, arrow in a gold disc) */
+.svc__link {
+  display: inline-flex; align-items: center; gap: 12px; padding-block: 8px; padding-inline: 20px 8px; border-radius: var(--r-pill);
+  font-size: 14px; font-weight: 600; color: #fff; white-space: nowrap;
+  background: linear-gradient(135deg, rgba(214, 178, 94, 0.32) 0%, rgba(214, 178, 94, 0.1) 100%); border: 1px solid rgba(214, 178, 94, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 20px -10px rgba(0, 0, 0, 0.7);
+  transition: transform 0.3s var(--ease), background 0.3s, box-shadow 0.3s;
+}
+.svc__link i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--gold-grad); color: var(--ink); }
+.svc__link svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
+.svc__link:hover { transform: translateY(-2px); background: linear-gradient(135deg, rgba(214, 178, 94, 0.46) 0%, rgba(214, 178, 94, 0.16) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 24px -10px rgba(0, 0, 0, 0.8); }
+.svc__link:hover svg { transform: translateX(calc(3px * var(--dir, 1))); }
+[dir="rtl"] .svc__link svg { transform: scaleX(-1); }
+[dir="rtl"] .svc__link:hover svg { transform: scaleX(-1) translateX(3px); }
+
+/* ==========================================================================
+   Layout: ONE big wrapper around preview + content.
+   The details are not cards: they float as the main content of the wrapper, the preview sits on the other side.
+   ========================================================================== */
+.bigwrap {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: grid; grid-template-columns: minmax(0, 1fr) min(58%, calc((100svh - var(--chrome, 320px)) * 1.6)); gap: clamp(20px, 3.4vw, 52px); align-items: center;
+  padding: clamp(18px, 2.4vw, 34px); border-radius: 44px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.015)), #141413; border: 1px solid var(--line-dark);
+  box-shadow: 0 50px 90px -50px #000, inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.bigwrap::before { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0.55; background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1.4px) 0 0 / 24px 24px; -webkit-mask-image: radial-gradient(ellipse 60% 90% at 30% 50%, #000, transparent); mask-image: radial-gradient(ellipse 60% 90% at 30% 50%, #000, transparent); }
+.bigwrap::after { content: ""; position: absolute; inset-inline-start: -12%; inset-block-end: -50%; width: 60%; aspect-ratio: 1; z-index: -1; background: radial-gradient(closest-side, rgba(214, 178, 94, 0.13), transparent); }
+.bigwrap__text { position: relative; z-index: 1; min-width: 0; padding-inline: clamp(6px, 1.8vw, 28px); }
+.services--b .info__p { position: relative; }
+.services--b .wm { position: absolute; z-index: -1; inset-inline-start: -0.04em; inset-block-start: -0.62em; font-style: normal; font-size: clamp(130px, 17vw, 240px); font-weight: 700; line-height: 1; color: transparent; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.075); pointer-events: none; }
+.services--b .info__n { margin-bottom: 12px; }
+.services--b .info__p h3 { font-size: clamp(32px, 4vw, 58px); letter-spacing: -0.02em; margin-bottom: 14px; }
+.services--b .info__p p { max-width: 40ch; font-size: clamp(14.5px, 1.3vw, 17px); margin-bottom: 18px; }
+.services--b .stage { border-radius: 30px; box-shadow: 0 30px 60px -30px #000, inset 0 1px 0 rgba(255, 255, 255, 0.06); }
+
+/* ---------- Narrow: the tab row scrolls sideways; the preview goes first inside the wrapper ---------- */
+@media (max-width: 860px) {
+  .services { min-height: 0; padding-block: 64px; }
+  .tab { min-width: 118px; height: 44px; font-size: 13px; border-radius: 14px; }
+  .tab .n { display: none; }
+  .stage__tag { display: none; } /* the details already name the service */
+  .bigwrap { grid-template-columns: minmax(0, 1fr); border-radius: 30px; padding: 16px; gap: 16px; }
+  .bigwrap .stage { order: -1; border-radius: 20px; }
+  .bigwrap__text { padding-inline: 4px; }
+  .services--b .wm { font-size: 120px; }
+}

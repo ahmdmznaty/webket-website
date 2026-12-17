@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Webket — work.css
+   Portfolio: a few projects here, the full list on the projects page. NO photos: every project has a COVER that is
+   designed and drawn (SVG), built to make a visitor in that field open that project's page.
+   Layout: a cover grid with a filter by field (description appears on hover). Logical properties only (mirrors in RTL).
+   The covers' own art is not mirrored (it is artwork).
+   ========================================================================== */
+
+.work { position: relative; overflow: hidden; padding-block: clamp(80px, 11svh, 112px); }
+.work > .wrap { position: relative; z-index: 1; }
+.work__bg { position: absolute; inset: 0; pointer-events: none; }
+.work__bg::before { content: ""; position: absolute; inset: 0; opacity: 0.5; background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1.4px) 0 0 / 26px 26px; -webkit-mask-image: radial-gradient(ellipse 70% 60% at 60% 60%, #000, transparent); mask-image: radial-gradient(ellipse 70% 60% at 60% 60%, #000, transparent); }
+.work__bg::after { content: ""; position: absolute; inset-inline-end: -10%; inset-block-end: -20%; width: 50%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(214, 178, 94, 0.1), transparent); animation: work-drift 26s ease-in-out infinite alternate; }
+@keyframes work-drift { to { transform: translate(-6vw, -3vw) scale(1.12); } }
+
+.work__head { margin-bottom: clamp(14px, 2.2svh, 22px); }
+.work__head h2 { font-size: clamp(27px, 3.7vw, 46px); line-height: 1.08; margin: 6px 0 4px; }
+.work__head .lead { margin: 0; font-size: clamp(14px, 1.25vw, 16px); }
+
+.work__bar { display: flex; align-items: center; gap: 12px; margin-bottom: clamp(14px, 2.2svh, 22px); }
+.work__all { flex: none; align-self: center; margin-top: 0; margin-inline-start: auto; }
+
+/* field filter chips (a one-line scroller) */
+.wfilter { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.wfilter::-webkit-scrollbar { display: none; }
+.wchip { flex: none; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding-inline: 16px; border-radius: var(--r-pill); font-size: 13.5px; font-weight: 600; white-space: nowrap; color: rgba(255, 255, 255, 0.62); background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line-dark); transition: color 0.3s, background 0.3s, border-color 0.3s; }
+.wchip i { font-style: normal; font-size: 11px; opacity: 0.55; }
+.wchip:hover { color: #fff; background: rgba(255, 255, 255, 0.07); }
+.wchip.is-active { color: #fff; background: rgba(255, 255, 255, 0.1); border-color: rgba(214, 178, 94, 0.5); }
+
+/* ---------- The cover (shared by all three layouts) ---------- */
+.cv { display: block; width: 100%; height: 100%; transition: transform 0.9s var(--ease); }
+.wk__cover { position: relative; overflow: hidden; }
+.wk__sheen { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, 0.11) 50%, transparent 62%) no-repeat; background-size: 260% 100%; background-position: 130% 0; transition: background-position 1s var(--ease); }
+.wk__field { position: absolute; z-index: 3; inset-block-start: 14px; inset-inline-start: 14px; padding: 5px 12px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; background: rgba(10, 10, 9, 0.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border: 1px solid rgba(255, 255, 255, 0.16); }
+.wk__go { position: absolute; z-index: 3; inset-block-start: 12px; inset-inline-end: 12px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; color: var(--ink); background: var(--gold-grad); opacity: 0; transform: scale(0.6) rotate(-45deg); transition: opacity 0.35s, transform 0.5s var(--ease-spring); }
+.wk__go svg, .wk__cta svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+[dir="rtl"] .wk__go svg, [dir="rtl"] .wk__cta svg { transform: scaleX(-1); }
+.wk__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.wk__tags li { padding: 3px 10px; border-radius: var(--r-pill); font-size: 11.5px; color: rgba(255, 255, 255, 0.82); background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.13); }
+.wk__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; font-size: 14px; font-weight: 600; color: var(--gold-1); }
+.wk__shade { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(8, 8, 7, 0) 40%, rgba(8, 8, 7, 0.55) 68%, rgba(8, 8, 7, 0.94) 100%); }
+
+
+/* ==========================================================================
+   A: the cover grid
+   ========================================================================== */
+.wgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.wk { position: relative; overflow: hidden; isolation: isolate; aspect-ratio: 4 / 3; border-radius: var(--r-lg); background: #111110; border: 1px solid var(--line-dark); transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.5s, opacity 0.3s; }
+.wk:hover, .wk:focus-within { transform: translateY(-5px); border-color: rgba(214, 178, 94, 0.5); box-shadow: 0 30px 60px -30px #000; }
+.wk[hidden] { display: none; }
+.wk.is-off { opacity: 0; transform: scale(0.94); pointer-events: none; }
+.wk__link { position: absolute; inset: 0; display: block; width: 100%; height: 100%; text-align: start; color: inherit; }
+.wk .wk__cover { position: absolute; inset: 0; }
+.wk:hover .cv, .wk:focus-within .cv { transform: scale(1.08); }
+.wk:hover .wk__sheen, .wk:focus-within .wk__sheen { background-position: -30% 0; }
+.wk:hover .wk__go, .wk:focus-within .wk__go { opacity: 1; transform: none; }
+.wk__meta { position: absolute; z-index: 2; inset-inline: 0; bottom: 0; padding: clamp(14px, 1.6vw, 20px); }
+.wk__meta h3 { font-size: clamp(18px, 1.7vw, 24px); line-height: 1.15; }
+.wk__meta p { max-width: 44ch; max-height: 0; margin-top: 0; opacity: 0; font-size: 13px; font-weight: 300; color: rgba(255, 255, 255, 0.8); overflow: hidden; transition: max-height 0.5s var(--ease), opacity 0.4s, margin 0.4s; }
+.wk:hover .wk__meta p, .wk:focus-within .wk__meta p, .wk--next .wk__meta p { max-height: 4.6em; opacity: 1; margin-top: 4px; }
+.wk__shade::after { content: ""; position: absolute; inset: 0; background: rgba(8, 8, 7, 0.55); opacity: 0; transition: opacity 0.45s; }
+.wk:hover .wk__shade::after, .wk:focus-within .wk__shade::after { opacity: 1; }
+@media (hover: none) { .wk__meta p { max-height: 4.6em; opacity: 1; margin-top: 4px; } }
+
+/* ---------- Narrow ---------- */
+@media (max-width: 1000px) { .wgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) {
+  .work { padding-block: 64px; }
+  .work__bar { flex-wrap: wrap; }
+  .wfilter { flex: 1 1 100%; }
+}
+@media (max-width: 620px) { .wgrid { grid-template-columns: minmax(0, 1fr); } }

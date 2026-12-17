@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Webket — why.css
+   "Why Webket": five numbers we can stand behind (all from Webket's own record), one word each.
+   Glass tiles, each with its own little live visual, and a rolling odometer for the number. Slow orbits behind.
+   The numbers play every time the section comes into view again (why.js resets them when you leave).
+   Default state = the FINAL state (no JS / reduced motion). why.js adds .will-count (start state) then
+   .is-counting (play). Layout is logical (mirrors in RTL). The header sits at the START side (left in English,
+   right in Arabic).
+   ========================================================================== */
+
+.why { position: relative; overflow: hidden; padding-block: clamp(84px, 13svh, 130px); }
+.why > .wrap { position: relative; z-index: 1; }
+
+/* ---------- Background life: dot matrix, a glow, slow orbits with a gold planet each ---------- */
+.why__bg { position: absolute; inset: 0; pointer-events: none; }
+.why__bg::before { content: ""; position: absolute; inset: 0; opacity: 0.5; background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 1px, transparent 1.4px) 0 0 / 26px 26px; -webkit-mask-image: radial-gradient(ellipse 70% 70% at 70% 55%, #000, transparent); mask-image: radial-gradient(ellipse 70% 70% at 70% 55%, #000, transparent); }
+.why__bg::after { content: ""; position: absolute; inset-inline-end: 6%; inset-block-start: 4%; width: 40%; aspect-ratio: 1; background: radial-gradient(closest-side, rgba(214, 178, 94, 0.1), transparent); }
+.orb { position: absolute; inset-inline-start: 50%; inset-block-start: 52%; width: var(--w); aspect-ratio: 1; margin-top: calc(var(--w) / -2); margin-inline-start: calc(var(--w) / -2); border-radius: 50%; border: 1px solid rgba(255, 255, 255, 0.06); animation: why-spin var(--t) linear infinite; }
+.orb::after { content: ""; position: absolute; inset-block-start: -3px; inset-inline-start: 50%; width: 6px; height: 6px; border-radius: 50%; background: var(--gold-2); box-shadow: 0 0 14px 3px rgba(214, 178, 94, 0.5); }
+.orb.o1 { --w: 46vw; --t: 70s; } .orb.o2 { --w: 66vw; --t: 110s; animation-direction: reverse; } .orb.o3 { --w: 88vw; --t: 160s; }
+.orb.o2::after { background: #fff; box-shadow: 0 0 12px 2px rgba(255, 255, 255, 0.45); }
+@keyframes why-spin { to { transform: rotate(360deg); } }
+
+.why__head { margin-bottom: clamp(26px, 5svh, 54px); }
+.why__head h2 { font-size: clamp(27px, 3.7vw, 46px); line-height: 1.08; margin: 6px 0 4px; }
+.why .foot { margin-top: clamp(16px, 3svh, 30px); font-size: 13px; color: var(--text-on-dark-soft); }
+
+/* ---------- Tiles ---------- */
+.tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+.tile {
+  position: relative; overflow: hidden; isolation: isolate; min-width: 0; min-height: clamp(250px, 36svh, 330px);
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 16px;
+  padding: clamp(18px, 2vw, 26px) 12px clamp(16px, 1.8vw, 22px); border-radius: var(--r-lg);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.015)), #151514; border: 1px solid var(--line-dark);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06); transition: transform 0.5s var(--ease), border-color 0.4s;
+}
+.tile:hover { transform: translateY(-4px); border-color: rgba(214, 178, 94, 0.4); }
+.tile::before { content: ""; position: absolute; inset-inline-end: -25%; inset-block-start: -35%; width: 80%; aspect-ratio: 1; z-index: -1; background: radial-gradient(closest-side, rgba(214, 178, 94, 0.12), transparent); }
+.tile > span { font-size: 12.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; text-align: center; color: var(--text-on-dark-soft); }
+:lang(ar) .tile > span { letter-spacing: 0; text-transform: none; font-size: 15px; }
+
+/* the little live visuals */
+.tvis { position: relative; display: grid; place-items: center; flex: none; width: 58px; height: 58px; }
+.ring { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.ring circle { fill: none; }
+.ring__bg { stroke: rgba(255, 255, 255, 0.09); stroke-width: 5; }
+.ring__fg { stroke: var(--gold-2); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 28; filter: drop-shadow(0 0 6px rgba(214, 178, 94, 0.6)); }
+.ring__dash { stroke: rgba(255, 255, 255, 0.18); stroke-width: 1; stroke-dasharray: 2 6; transform-origin: center; animation: why-spin 40s linear infinite; }
+.dots9 { display: grid; grid-template-columns: repeat(3, 9px); gap: 7px; }
+.dots9 i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.78); box-shadow: 0 0 10px rgba(255, 255, 255, 0.35); }
+.dots9 i:nth-child(5) { background: var(--gold-2); box-shadow: 0 0 12px rgba(214, 178, 94, 0.7); }
+.seg6 { position: relative; width: 56px; height: 56px; }
+.seg6 i { position: absolute; left: 50%; top: 50%; width: 5px; height: 15px; margin: -7.5px 0 0 -2.5px; border-radius: 3px; background: rgba(255, 255, 255, 0.78); transform: rotate(var(--a)) translateY(-21px); }
+.seg6 i:nth-child(3) { background: var(--gold-2); }
+.eq { display: flex; align-items: flex-end; gap: 4px; height: 34px; }
+.eq i { width: 5px; height: 100%; border-radius: 3px; background: var(--gold-grad); transform-origin: bottom; animation: eq 1.25s ease-in-out infinite alternate; animation-delay: calc(var(--k) * -0.22s); }
+@keyframes eq { from { transform: scaleY(0.22); } to { transform: scaleY(1); } }
+.shield { width: 46px; height: 46px; fill: none; stroke: var(--gold-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.shield .sh { stroke-dasharray: 140; stroke-dashoffset: 0; }
+.shield .ck { stroke: #fff; stroke-dasharray: 32; stroke-dashoffset: 0; }
+
+/* the odometer: digits 0-9 twice in a column; it rolls to --v */
+.odo {
+  position: relative; direction: ltr; display: inline-flex; align-items: center; gap: 0.06em; padding: 0.14em 0.24em; border-radius: 0.22em;
+  font-size: clamp(38px, 4.6vw, 72px); font-weight: 700; line-height: 1;
+  background: rgba(0, 0, 0, 0.3); border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0.05em 0.12em rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(255, 255, 255, 0.07), 0 0.4em 0.8em -0.3em rgba(0, 0, 0, 0.85);
+}
+.odo::after { /* the split line of a mechanical counter */ content: ""; position: absolute; inset-inline: 0.08em; top: 50%; height: 1px; background: rgba(0, 0, 0, 0.6); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06); pointer-events: none; }
+.odo__d { display: block; height: 1em; overflow: hidden; -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent); }
+.odo__strip { display: flex; flex-direction: column; transform: translateY(calc(var(--v) * -1em)); }
+.odo__strip i { display: block; height: 1em; min-width: 0.62em; font-style: normal; line-height: 1; text-align: center; }
+.odo b { font-weight: 700; background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* count-up choreography: start state when out of view, play on every entry */
+.why.will-count .odo__strip { transform: translateY(0); }
+.why.will-count .ring__fg { stroke-dashoffset: 100; }
+.why.will-count .dots9 i { background: rgba(255, 255, 255, 0.12); box-shadow: none; }
+.why.will-count .seg6 i { background: rgba(255, 255, 255, 0.12); }
+.why.will-count .shield .sh { stroke-dashoffset: 140; }
+.why.will-count .shield .ck { stroke-dashoffset: 32; }
+.why.is-counting .odo__strip { transform: translateY(calc(var(--v) * -1em)); transition: transform 2.1s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--k) * 0.14s + var(--dk, 0) * 0.16s + 0.1s); }
+.why.is-counting .ring__fg { stroke-dashoffset: 28; transition: stroke-dashoffset 1.8s var(--ease) 0.2s; }
+.why.is-counting .dots9 i { animation: dot-on 0.5s ease forwards; animation-delay: calc(var(--k) * 0.11s + 0.2s); }
+.why.is-counting .seg6 i { animation: dot-on 0.5s ease forwards; animation-delay: calc(var(--k) * 0.16s + 0.2s); }
+.why.is-counting .shield .sh { stroke-dashoffset: 0; transition: stroke-dashoffset 1.2s var(--ease) 0.3s; }
+.why.is-counting .shield .ck { stroke-dashoffset: 0; transition: stroke-dashoffset 0.7s var(--ease) 1.2s; }
+@keyframes dot-on { from { background: rgba(255, 255, 255, 0.12); box-shadow: none; } }
+
+/* ---------- Narrow: the first number ("5+ years") alone on its row, the others two by two ---------- */
+@media (max-width: 860px) {
+  .why { padding-block: 70px 56px; }
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tile { min-height: 210px; }
+  .tile:first-child { grid-column: 1 / -1; }
+  .tile .odo { font-size: clamp(44px, 13vw, 72px); }
+}

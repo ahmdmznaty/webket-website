@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Webket — products.css
+   "Our Own Products": a showroom of two cards, one screen tall.
+     Menuket  (LIVE)        — a phone running the real thing: a QR code scans, the menu opens and scrolls.
+     Doctorket (COMING SOON) — a locked dashboard with a live heartbeat, plus a "next product" strip.
+   Everything is drawn in CSS/SVG (no images). The phone and the dashboard scale with their own width
+   (container query units), so they stay sharp at every card size. Layout is logical (mirrors in RTL).
+   ========================================================================== */
+
+.products {
+  position: relative; overflow: hidden; min-height: 100vh; min-height: 100svh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding-block: clamp(70px, 8.2svh, 76px); /* top = bottom */
+}
+.products > .wrap { position: relative; z-index: 1; }
+
+/* ---------- Background life: dot matrix + two slow glows ---------- */
+.products__bg { position: absolute; inset: 0; pointer-events: none; }
+.products__bg::before {
+  content: ""; position: absolute; inset: 0; opacity: 0.5;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.11) 1px, transparent 1.4px) 0 0 / 26px 26px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 30% 60%, #000, transparent); mask-image: radial-gradient(ellipse 80% 60% at 30% 60%, #000, transparent);
+}
+.pg { position: absolute; width: min(52vw, 720px); aspect-ratio: 1; border-radius: 50%; animation: pg-drift 26s ease-in-out infinite alternate; }
+.pg.a { inset-inline-start: -14%; inset-block-start: 10%; background: radial-gradient(closest-side, rgba(214, 178, 94, 0.12), transparent); }
+.pg.b { inset-inline-end: -16%; inset-block-end: -30%; background: radial-gradient(closest-side, rgba(255, 255, 255, 0.055), transparent); animation-duration: 32s; animation-delay: -11s; }
+@keyframes pg-drift { to { transform: translate(6vw, 2vw) scale(1.12); } }
+
+.products__head { margin-bottom: clamp(14px, 2.2svh, 22px); }
+.products__head h2 { font-size: clamp(27px, 3.7vw, 46px); line-height: 1.08; margin: 6px 0 4px; }
+.products__head .lead { margin: 0; font-size: clamp(14px, 1.25vw, 16px); }
+
+/* ---------- Grid ---------- */
+.pgrid { --h: clamp(400px, calc(100svh - 300px), 560px); display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 16px; height: var(--h); }
+.pcol { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 16px; min-width: 0; }
+
+.pcard {
+  height: 100%; position: relative; overflow: hidden; isolation: isolate; min-width: 0; min-height: 0; border-radius: var(--r-xl);
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.015)), #161615; border: 1px solid var(--line-dark);
+  box-shadow: 0 40px 70px -40px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  transition: transform 0.5s var(--ease), border-color 0.4s, box-shadow 0.5s;
+}
+.pcard:hover { transform: translateY(-4px); border-color: rgba(214, 178, 94, 0.38); box-shadow: 0 50px 80px -40px rgba(0, 0, 0, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.08); }
+.pcard::before { content: ""; position: absolute; inset-inline-end: -18%; inset-block-start: -30%; width: 70%; aspect-ratio: 1; z-index: -1; background: radial-gradient(closest-side, rgba(214, 178, 94, 0.15), transparent); pointer-events: none; }
+.pcard--live { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-rows: minmax(0, 1fr); /* a definite row, so the phone can be as tall as the card */ }
+.pcard--soon { display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+
+.pcard__text { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: clamp(20px, 2.6vw, 34px); min-width: 0; }
+.pcard__text h3 { font-size: clamp(26px, 3vw, 40px); line-height: 1.05; }
+.pcard__text p { max-width: 36ch; font-size: clamp(13.5px, 1.15vw, 15px); font-weight: 300; color: var(--text-on-dark-soft); }
+.pcard--soon .pcard__text { padding-block: 4px clamp(18px, 2.2vw, 26px); }
+.pcard--soon .pcard__text h3 { font-size: clamp(22px, 2.3vw, 30px); }
+
+.badge { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 5px 12px; border-radius: var(--r-pill); font-size: 12px; font-weight: 600; background: rgba(255, 255, 255, 0.06); border: 1px solid var(--line-dark); }
+.badge i { width: 7px; height: 7px; border-radius: 50%; }
+.badge--live { color: #bff0d3; }
+.badge--live i { background: #6fdc9a; box-shadow: 0 0 0 0 rgba(111, 220, 154, 0.6); animation: live-pulse 2s ease-out infinite; }
+.badge--soon { color: var(--gold-1); }
+.badge--soon i { border: 1.5px solid var(--gold-2); }
+@keyframes live-pulse { to { box-shadow: 0 0 0 8px rgba(111, 220, 154, 0); } }
+
+.feat { display: grid; gap: 7px; margin-block: 2px 6px; }
+.feat li { display: flex; align-items: center; gap: 10px; font-size: 14px; color: rgba(255, 255, 255, 0.82); }
+.feat li::before { content: ""; flex: none; width: 16px; height: 16px; border-radius: 50%; background: rgba(214, 178, 94, 0.18) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.4l2.3 2.3 4.7-5' fill='none' stroke='%23e6cf94' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 100% no-repeat; }
+
+/* The product button: same gold-glass pill as the Services "Explore" button */
+.pbtn {
+  display: inline-flex; align-items: center; align-self: flex-start; gap: 12px; margin-top: 6px; padding-block: 8px; padding-inline: 20px 8px; border-radius: var(--r-pill);
+  font-size: 14px; font-weight: 600; color: #fff; white-space: nowrap;
+  background: linear-gradient(135deg, rgba(214, 178, 94, 0.32) 0%, rgba(214, 178, 94, 0.1) 100%); border: 1px solid rgba(214, 178, 94, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 20px -10px rgba(0, 0, 0, 0.7);
+  transition: transform 0.3s var(--ease), background 0.3s, box-shadow 0.3s;
+}
+.pbtn i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--gold-grad); color: var(--ink); }
+.pbtn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.3s var(--ease); }
+.pbtn:hover { transform: translateY(-2px); background: linear-gradient(135deg, rgba(214, 178, 94, 0.46) 0%, rgba(214, 178, 94, 0.16) 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 24px -10px rgba(0, 0, 0, 0.8); }
+.pbtn:hover svg { transform: translateX(calc(3px * var(--dir, 1))); }
+[dir="rtl"] .pbtn svg { transform: scaleX(-1); }
+[dir="rtl"] .pbtn:hover svg { transform: scaleX(-1) translateX(3px); }
+
+/* ---------- Visual area ---------- */
+.pcard__vis { position: relative; min-width: 0; min-height: 0; height: 100%; display: grid; place-items: center; padding: clamp(14px, 2vw, 26px); overflow: hidden; }
+.pcard__vis::before { /* a soft stage glow behind the device */
+  content: ""; position: absolute; inset: 14% 8%; border-radius: 50%; background: radial-gradient(closest-side, rgba(214, 178, 94, 0.14), transparent); animation: stage-breathe 7s ease-in-out infinite alternate;
+}
+@keyframes stage-breathe { to { transform: scale(1.12); opacity: 0.7; } }
+
+/* ----- Menuket: the phone ----- */
+.phone {
+  position: relative; height: 100%; max-height: 100%; aspect-ratio: 9 / 18.4; padding: 4.2%; border-radius: 15% / 7.4%; container-type: inline-size;
+  background: linear-gradient(160deg, #3a3a38, #111110); border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 40px 70px -30px #000, 0 0 0 5px rgba(255, 255, 255, 0.03), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  rotate: -3deg; animation: phone-float 7s ease-in-out infinite alternate;
+}
+@keyframes phone-float { to { transform: translateY(-8px); } }
+.phone__screen { position: relative; height: 100%; overflow: hidden; border-radius: 11cqw; background: #f6f1e7; color: #181817; font-size: 4.6cqw; }
+.phone__notch { position: absolute; z-index: 3; inset-block-start: 3cqw; inset-inline: 0; margin-inline: auto; width: 22cqw; height: 5.6cqw; border-radius: 5cqw; background: #0c0c0b; }
+.mn { height: 100%; display: flex; flex-direction: column; padding: 13cqw 5cqw 4cqw; gap: 3.4cqw; }
+.mn__bar { display: flex; align-items: center; justify-content: space-between; }
+.mn__bar b { font-size: 6cqw; font-weight: 700; letter-spacing: -0.01em; }
+.mn__bar span { padding: 1cqw 2.6cqw; border-radius: 4cqw; font-size: 3.4cqw; font-weight: 600; background: rgba(24, 24, 23, 0.08); }
+.mn__chips { display: flex; gap: 2cqw; overflow: hidden; }
+.mn__chips span { flex: none; padding: 1.7cqw 3.4cqw; border-radius: 4cqw; font-size: 3.8cqw; font-weight: 600; background: rgba(24, 24, 23, 0.07); color: rgba(24, 24, 23, 0.65); animation: chip-on 9s infinite; animation-delay: var(--d, 0s); }
+.mn__chips span:nth-child(1) { --d: 0s; } .mn__chips span:nth-child(2) { --d: 3s; } .mn__chips span:nth-child(3) { --d: 6s; }
+@keyframes chip-on { 0%, 30% { background: #181817; color: #fff; } 34%, 100% { background: rgba(24, 24, 23, 0.07); color: rgba(24, 24, 23, 0.65); } }
+.mn__chips span:nth-child(4) { animation: none; }
+.mn__win { flex: 1; min-height: 0; overflow: hidden; border-radius: 4cqw; -webkit-mask-image: linear-gradient(transparent, #000 4%, #000 92%, transparent); mask-image: linear-gradient(transparent, #000 4%, #000 92%, transparent); }
+.mn__list { display: grid; gap: 3cqw; animation: mn-scroll 15s ease-in-out infinite alternate; }
+@keyframes mn-scroll { 0%, 10% { transform: translateY(0); } 90%, 100% { transform: translateY(-46%); } }
+.mn__it { display: grid; grid-template-columns: 15cqw 1fr auto; align-items: center; gap: 3cqw; padding: 2.4cqw; border-radius: 4cqw; background: #fff; box-shadow: 0 1.2cqw 3cqw rgba(24, 24, 23, 0.07); }
+.mn__it i { aspect-ratio: 1; border-radius: 3cqw; background: linear-gradient(135deg, var(--c1, #d6b25e), var(--c2, #8a5a2b)); }
+.mn__it b { display: block; font-size: 4.2cqw; font-weight: 700; line-height: 1.2; }
+.mn__it u { display: block; width: 62%; height: 1.6cqw; margin-top: 1.4cqw; border-radius: 1cqw; background: rgba(24, 24, 23, 0.14); text-decoration: none; }
+.mn__it em { font-style: normal; font-size: 4.2cqw; font-weight: 700; color: #a77c2c; }
+.mn__cart { display: flex; align-items: center; justify-content: space-between; padding: 3cqw 4cqw; border-radius: 6cqw; background: #181817; color: #fff; font-size: 4cqw; font-weight: 600; }
+.mn__cart em { display: grid; place-items: center; min-width: 6cqw; height: 6cqw; padding-inline: 1.4cqw; border-radius: 3cqw; font-style: normal; font-size: 3.6cqw; background: var(--gold-grad); color: #181817; animation: cart-pop 3s ease-in-out infinite; }
+@keyframes cart-pop { 0%, 70%, 100% { transform: scale(1); } 80% { transform: scale(1.25); } }
+
+/* the QR card, scanning */
+.qr {
+  position: absolute; inset-inline-start: clamp(8px, 4%, 30px); inset-block-end: 12%; z-index: 2; width: clamp(84px, 25%, 136px); aspect-ratio: 1; padding: 8% 8% 6%; border-radius: 16%; display: flex; flex-direction: column; gap: 4%;
+  background: #f6f1e7; box-shadow: 0 24px 40px -16px rgba(0, 0, 0, 0.8), 0 0 0 5px rgba(246, 241, 231, 0.07); animation: qr-float 6s ease-in-out infinite alternate;
+}
+@keyframes qr-float { to { transform: translateY(-6px) rotate(-2deg); } }
+.qr svg { display: block; flex: 1; min-height: 0; width: 100%; fill: #181817; }
+.qr::after { /* the scan line */ content: ""; position: absolute; inset-inline: 6%; top: 8%; height: 3px; border-radius: 2px; background: var(--gold-grad); box-shadow: 0 0 14px 3px rgba(214, 178, 94, 0.7); animation: qr-scan 2.8s ease-in-out infinite alternate; }
+@keyframes qr-scan { to { top: 90%; } }
+.qr__label { flex: none; text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #181817; line-height: 1; }
+:lang(ar) .qr__label { letter-spacing: 0; text-transform: none; font-size: 11px; }
+.mk__link { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+[dir="rtl"] .mk__link { transform: scaleX(-1); }
+.mk__link path { fill: none; stroke: var(--gold-2); stroke-width: 1.4; stroke-dasharray: 3 6; stroke-linecap: round; opacity: 0.7; animation: dash-run 1.6s linear infinite; vector-effect: non-scaling-stroke; }
+@keyframes dash-run { to { stroke-dashoffset: -18; } }
+
+/* ----- Doctorket: the locked dashboard ----- */
+.dev { position: relative; height: 100%; max-width: 100%; max-height: 300px; aspect-ratio: 16 / 10; padding: 2.6%; border-radius: 5% / 8%; container-type: inline-size; background: linear-gradient(160deg, #2c2c2a, #111110); border: 1px solid rgba(255, 255, 255, 0.16); box-shadow: 0 30px 50px -26px #000; }
+.dev__s { position: relative; height: 100%; overflow: hidden; border-radius: 3.6% / 5.6%; background: #0e0e0d; display: grid; grid-template-columns: 22% 1fr; gap: 4cqw; padding: 4cqw; }
+.dev__side { display: grid; align-content: start; gap: 2.4cqw; }
+.dev__side i { display: block; border-radius: 50%; width: 9cqw; aspect-ratio: 1; background: rgba(255, 255, 255, 0.2); }
+.dev__side b { display: block; height: 2.2cqw; border-radius: 1.2cqw; background: rgba(255, 255, 255, 0.12); }
+.dev__side b:nth-of-type(2) { width: 70%; } .dev__side b:nth-of-type(3) { width: 85%; }
+.dev__main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 3cqw; min-width: 0; }
+.dev__top { height: 3cqw; width: 46%; border-radius: 1.6cqw; background: rgba(255, 255, 255, 0.16); }
+.ecg { width: 100%; height: 100%; min-height: 0; overflow: visible; }
+.ecg path { fill: none; stroke: var(--gold-2); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 210; stroke-dashoffset: 210; animation: ecg 3.2s linear infinite; filter: drop-shadow(0 0 4px rgba(214, 178, 94, 0.7)); vector-effect: non-scaling-stroke; }
+.ecg .base { stroke: rgba(255, 255, 255, 0.12); stroke-dasharray: none; animation: none; filter: none; }
+@keyframes ecg { 0% { stroke-dashoffset: 210; } 70%, 100% { stroke-dashoffset: 0; } }
+.dev__stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.4cqw; }
+.dev__stats i { display: block; height: 9cqw; border-radius: 2cqw; background: rgba(255, 255, 255, 0.07); border: 1px solid rgba(255, 255, 255, 0.07); }
+.dev__stats i:nth-child(2) { background: rgba(214, 178, 94, 0.16); border-color: rgba(214, 178, 94, 0.3); }
+.dev__lock { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; background: rgba(10, 10, 10, 0.4); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.dev__lock span { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; color: #fff; background: rgba(24, 24, 23, 0.75); border: 1px solid rgba(214, 178, 94, 0.5); }
+.dev__lock svg { width: 14px; height: 14px; fill: none; stroke: var(--gold-2); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dev::after { /* a slow sheen sweeping across the glass */ content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.07) 50%, transparent 65%) no-repeat; background-size: 250% 100%; animation: sheen-x 5.5s ease-in-out infinite; }
+@keyframes sheen-x { from { background-position: 130% 0; } to { background-position: -130% 0; } }
+
+/* ----- The next product strip ----- */
+.pmore { position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 14px 18px; border-radius: var(--r-lg); border: 1px dashed rgba(255, 255, 255, 0.2); background: rgba(255, 255, 255, 0.025); font-size: 14px; }
+.pmore b { font-weight: 600; }
+.pmore span { color: var(--text-on-dark-soft); }
+.pmore__bar { position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: rgba(255, 255, 255, 0.08); }
+.pmore__bar::after { content: ""; position: absolute; inset-block: 0; width: 34%; background: linear-gradient(90deg, transparent, var(--gold-2), transparent); animation: pmore-run 3.4s ease-in-out infinite; }
+@keyframes pmore-run { from { inset-inline-start: -34%; } to { inset-inline-start: 100%; } }
+
+/* ---------- Narrow ---------- */
+@media (max-width: 860px) {
+  .products { min-height: 0; padding-block: 64px; }
+  .pgrid { height: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+  .pcard--live { grid-template-columns: minmax(0, 1fr); }
+  .pcard--live .pcard__vis { order: -1; height: 330px; }
+  .pcard--soon .pcard__vis { height: 190px; }
+  .pcol { grid-template-rows: auto auto; }
+}

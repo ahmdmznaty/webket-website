@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Webket — notfound.css
+   The 404 page: "lost in the chaos". The first 4 is scribbled (chaos), the 0 is a calm ring with a planet and the
+   Webket mark (the hub), the last 4 is clean and gold (order). Same idea as the hero. One screen, centered.
+   Default state = the final state (no JS / reduced motion). Logical properties; the digits keep their order (LTR).
+   ========================================================================== */
+
+.nf { position: relative; overflow: hidden; min-height: 100svh; display: grid; place-items: center; padding: calc(var(--nav-h) + var(--nav-gap) + 24px) var(--gutter) 40px; text-align: center; background: var(--ink); }
+.nf__bg { position: absolute; inset: 0; pointer-events: none; }
+.nf__bg::before { /* the chaos half: hatching + grain, fading toward the middle */ content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 55%; opacity: 0.55;
+  background: repeating-linear-gradient(115deg, rgba(255, 255, 255, 0.045) 0 1px, transparent 1px 11px), repeating-linear-gradient(35deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 17px);
+  -webkit-mask-image: linear-gradient(to right, #000, transparent); mask-image: linear-gradient(to right, #000, transparent); }
+[dir="rtl"] .nf__bg::before { -webkit-mask-image: linear-gradient(to left, #000, transparent); mask-image: linear-gradient(to left, #000, transparent); }
+.nf__bg::after { /* the order half: dot matrix + a faint gold light */ content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: 60%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.12) 1px, transparent 1.4px) 0 0 / 26px 26px, radial-gradient(closest-side at 60% 45%, rgba(214, 178, 94, 0.1), transparent);
+  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 65% 45%, #000, transparent); mask-image: radial-gradient(ellipse 80% 70% at 65% 45%, #000, transparent); }
+.nf__seam { position: absolute; inset-block-start: 0; height: 58%; inset-inline-start: 50%; width: 1px; background: linear-gradient(transparent, rgba(255, 255, 255, 0.12) 30%, rgba(255, 255, 255, 0.12) 70%, transparent); }
+
+.nf__in { position: relative; z-index: 1; display: grid; justify-items: center; gap: clamp(16px, 3svh, 28px); max-width: 640px; }
+
+/* the 404 */
+.nf__num { direction: ltr; display: flex; align-items: center; justify-content: center; gap: clamp(6px, 2vw, 26px); height: clamp(110px, 30svh, 250px); }
+.nf__num svg { display: block; height: 100%; width: auto; overflow: visible; }
+.nf__four--a { stroke: rgba(255, 255, 255, 0.82); fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.nf__four--a .s1 { stroke-width: 5; }
+.nf__four--a .s2 { stroke-width: 1.6; stroke: rgba(255, 255, 255, 0.4); }
+.nf__four--a .s3 { stroke-width: 1.2; stroke: rgba(255, 255, 255, 0.28); }
+.nf__four--b { fill: none; stroke: url(#nf-gold); stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 0 18px rgba(214, 178, 94, 0.35)); }
+.nf__zero-ring { fill: none; stroke: rgba(255, 255, 255, 0.9); stroke-width: 17; }
+.nf__zero-orbit { fill: none; stroke: rgba(255, 255, 255, 0.22); stroke-width: 1.2; stroke-dasharray: 2 7; transform-origin: center; }
+.nf__zero-planet { transform-origin: 110px 110px; }
+.nf__zero-planet circle { fill: var(--gold-2); filter: drop-shadow(0 0 8px rgba(214, 178, 94, 0.8)); }
+.nf__zero-mark { opacity: 0.95; }
+
+/* copy */
+.nf__kicker { display: inline-flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--text-on-dark-soft); }
+.nf__kicker::before { content: ""; width: 22px; height: 1px; background: var(--gold-2); }
+:lang(ar) .nf__kicker { letter-spacing: 0; text-transform: none; font-size: 14px; }
+.nf h1 { font-size: clamp(27px, 4.4vw, 48px); line-height: 1.1; margin: 0; text-wrap: balance; }
+.nf p.nf__lead { max-width: 46ch; margin: 0; font-size: clamp(14px, 1.3vw, 17px); color: var(--text-on-dark-soft); }
+.nf__cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 6px; }
+.nf__ghost { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding-inline: 24px; border-radius: var(--r-pill); font-size: 15px; font-weight: 600; color: #fff; background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line-dark); transition: background 0.3s, border-color 0.3s, transform 0.3s var(--ease); }
+.nf__ghost:hover { background: rgba(255, 255, 255, 0.09); border-color: rgba(214, 178, 94, 0.5); transform: translateY(-2px); }
+
+/* language: both texts are in the page; html[lang] chooses */
+html[lang="en"] [data-l="ar"], html[lang="ar"] [data-l="en"] { display: none !important; }
+
+/* motion: the scribble draws itself, the clean 4 draws on, the planet orbits */
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.no-motion) .nf__four--a path { stroke-dasharray: 100; stroke-dashoffset: 100; animation: nf-draw 1.6s var(--ease) forwards; }
+  html:not(.no-motion) .nf__four--a .s2 { animation-delay: 0.35s; }
+  html:not(.no-motion) .nf__four--a .s3 { animation-delay: 0.6s; }
+  html:not(.no-motion) .nf__four--b { stroke-dasharray: 100; stroke-dashoffset: 100; animation: nf-draw 1.8s var(--ease) 0.5s forwards; }
+  html:not(.no-motion) .nf__zero-ring { stroke-dasharray: 100; stroke-dashoffset: 100; animation: nf-draw 1.6s var(--ease) 0.25s forwards; }
+  html:not(.no-motion) .nf__zero-orbit { animation: nf-spin 40s linear infinite; }
+  html:not(.no-motion) .nf__zero-planet { animation: nf-spin 9s linear infinite; }
+  html:not(.no-motion) .nf__four--a { animation: nf-jitter 3.4s steps(1) infinite 2s; }
+  html:not(.no-motion) .nf__in > :not(.nf__num) { animation: nf-rise 0.9s var(--ease) 0.9s both; }
+}
+@keyframes nf-draw { to { stroke-dashoffset: 0; } }
+@keyframes nf-spin { to { transform: rotate(360deg); } }
+@keyframes nf-jitter { 0% { transform: translate(0, 0) rotate(0); } 25% { transform: translate(1px, -1px) rotate(0.4deg); } 50% { transform: translate(-1px, 1px) rotate(-0.4deg); } 75% { transform: translate(1px, 1px) rotate(0.2deg); } }
+@keyframes nf-rise { from { opacity: 0; transform: translateY(14px); } }
+
+@media (max-width: 520px) { .nf__cta { flex-direction: column; align-items: stretch; width: min(100%, 320px); } .nf__cta .btn, .nf__ghost { width: 100%; } }

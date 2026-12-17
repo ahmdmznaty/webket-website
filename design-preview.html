@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webket — Design Preview</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ---------- Tokens ---------- */
+:root{
+  --ink:#181817;          /* brand dark */
+  --ink-deep:#0f0f0e;     /* deeper dark for depth */
+  --ink-soft:#232321;     /* raised dark surface */
+  --paper:#ffffff;        /* brand white */
+  --ivory:#f3efe6;        /* warm light surface (the "merge" tone) */
+  --ivory-2:#e9e3d6;
+  --gold-1:#f1e1b6;       /* champagne highlight */
+  --gold-2:#d6b25e;       /* core gold */
+  --gold-3:#a77c2c;       /* deep gold */
+  --gold-grad:linear-gradient(135deg,var(--gold-1) 0%,var(--gold-2) 45%,var(--gold-3) 100%);
+  --line-dark:rgba(255,255,255,.09);
+  --line-light:rgba(24,24,23,.10);
+  --r-xl:36px; --r-lg:28px; --r-md:20px; --r-pill:999px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:"Alexandria",system-ui,sans-serif;background:var(--ink-deep);color:var(--paper);line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.label{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:var(--gold-2)}
+h1,h2,h3{line-height:1.12;letter-spacing:-.02em}
+
+/* ---------- Header strip ---------- */
+.top{padding:22px 0;display:flex;align-items:center;justify-content:space-between}
+.top img{width:46px;height:46px}
+.top span{font-size:13px;color:rgba(255,255,255,.55)}
+
+/* ---------- Section A: dark hero ---------- */
+.dark{position:relative;overflow:hidden;background:radial-gradient(900px 480px at 78% -10%,rgba(214,178,94,.22),transparent 60%),var(--ink)}
+.dark::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line-dark) 1px,transparent 1px),linear-gradient(90deg,var(--line-dark) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse at 50% 30%,#000 0,transparent 70%);opacity:.6}
+.hero{position:relative;padding:72px 0 120px;text-align:center}
+.hero h1{font-size:clamp(38px,6.4vw,78px);font-weight:700;margin:18px auto 20px;max-width:860px}
+.hero p{max-width:560px;margin:0 auto 34px;color:rgba(255,255,255,.66);font-weight:300;font-size:18px}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{font:inherit;font-weight:600;font-size:15px;border:0;cursor:pointer;padding:15px 28px;border-radius:var(--r-pill);transition:transform .35s cubic-bezier(.3,1.3,.5,1),box-shadow .35s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn--gold{background:var(--gold-grad);color:var(--ink);box-shadow:0 10px 30px -8px rgba(214,178,94,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.btn--ghost{background:rgba(255,255,255,.06);color:var(--paper);border:1px solid var(--line-dark);backdrop-filter:blur(10px)}
+.btn--dark{background:var(--ink);color:var(--paper)}
+
+/* floating chips (motion demo) */
+.chip{position:absolute;padding:10px 18px;border-radius:var(--r-pill);font-size:13px;font-weight:500;background:rgba(255,255,255,.07);border:1px solid var(--line-dark);backdrop-filter:blur(10px);animation:float 9s ease-in-out infinite}
+.chip b{color:var(--gold-2);font-weight:600}
+.c1{left:3%;top:6%}.c2{right:4%;top:12%;animation-delay:-3s}.c3{left:5%;bottom:14%;animation-delay:-5s}.c4{right:5%;bottom:20%;animation-delay:-7s}
+@keyframes float{50%{transform:translateY(-16px) rotate(1.5deg)}}
+
+/* ---------- Section B: the merge (light card rising out of dark) ---------- */
+.merge{position:relative;margin-top:-64px;background:var(--ivory);color:var(--ink);border-radius:var(--r-xl) var(--r-xl) 0 0;padding:88px 0 96px}
+.merge h2{font-size:clamp(30px,4.4vw,52px);font-weight:700;max-width:640px;margin:10px 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{position:relative;padding:30px;border-radius:var(--r-lg);background:var(--paper);border:1px solid var(--line-light);transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s}
+.card:hover{transform:translateY(-8px);box-shadow:0 24px 50px -20px rgba(24,24,23,.28)}
+.card .ic{width:46px;height:46px;border-radius:16px;display:grid;place-items:center;background:var(--gold-grad);margin-bottom:20px;font-size:20px}
+.card h3{font-size:20px;margin-bottom:8px;font-weight:600}
+.card p{font-size:14.5px;color:rgba(24,24,23,.65);font-weight:300}
+.card--dark{background:var(--ink);color:var(--paper);border-color:transparent}
+.card--dark p{color:rgba(255,255,255,.62)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:18px;margin-top:18px}
+.stat{padding:26px;border-radius:var(--r-lg);background:var(--ink);color:var(--paper)}
+.stat strong{display:block;font-size:44px;font-weight:700;line-height:1}
+.stat span{font-size:13px;color:rgba(255,255,255,.6)}
+
+/* ---------- Section C: palette + tagline ---------- */
+.specs{background:var(--ink);padding:80px 0 96px}
+.specs h2{font-size:28px;margin:10px 0 28px}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px;margin-bottom:48px}
+.sw div{border-radius:var(--r-md);padding:70px 14px 14px;font-size:12px;border:1px solid var(--line-dark)}
+.sw b{display:block;font-size:13px}
+.tags{display:grid;gap:12px}
+.tag{padding:20px 26px;border-radius:var(--r-lg);background:var(--ink-soft);border:1px solid var(--line-dark);font-size:clamp(20px,3vw,30px);font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:16px}
+.tag small{font-size:12px;font-weight:400;color:rgba(255,255,255,.5)}
+
+/* ---------- Motion safety: off for reduced-motion / weak devices ---------- */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+html.no-motion *{animation:none!important;transition:none!important}
+@media (max-width:720px){.chip{display:none}}
+</style>
+</head>
+<body>
+<!--
+  NOTE (approved by Webket): the gold palette is approved, but DON'T OVERUSE IT.
+  Gold appears only at catching points: one key headline word, the main CTA, tiny accents.
+  This preview shows a lot of gold only to demo the palette. The real site uses far less.
+  Colors are decided together, section by section.
+-->
+
+<!-- A · DARK HERO -->
+<section class="dark">
+  <div class="wrap">
+    <div class="top"><img src="src/assets/logo/webket-round.svg" alt="Webket"><span>Design preview · not the final site</span></div>
+    <div class="hero">
+      <span class="chip c1">Branding <b>✦</b></span>
+      <span class="chip c2">Motion <b>✦</b></span>
+      <span class="chip c3">Software <b>✦</b></span>
+      <span class="chip c4">Presentations <b>✦</b></span>
+      <span class="label">Webket · Digital Studio</span>
+      <h1>Transform Your <span class="gold-text">Digital Presence</span></h1>
+      <p>Software, branding, design, motion and more — one team that carries your whole digital side.</p>
+      <div class="btns">
+        <button class="btn btn--gold">Start a project</button>
+        <button class="btn btn--ghost">See our work</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- B · LIGHT SURFACE RISING OUT OF THE DARK (the creative merge) -->
+<section class="merge">
+  <div class="wrap">
+    <span class="label">What we do</span>
+    <h2>Light and dark, <span style="color:var(--gold-3)">in one flow.</span></h2>
+    <div class="grid">
+      <div class="card"><div class="ic">⌘</div><h3>Software</h3><p>Web apps, mobile apps and dashboards built to ship.</p></div>
+      <div class="card card--dark"><div class="ic">✦</div><h3>Branding</h3><p>Identities that look expensive and feel consistent.</p></div>
+      <div class="card"><div class="ic">▶</div><h3>Motion &amp; Video</h3><p>Promos, explainers and editing that hold attention.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong class="gold-text">5+</strong><span>Years building</span></div>
+      <div class="stat"><strong class="gold-text">9+</strong><span>Products shipped</span></div>
+      <div class="stat"><strong class="gold-text">6</strong><span>Industries</span></div>
+      <div class="stat"><strong class="gold-text">1</strong><span>Live SaaS</span></div>
+    </div>
+    <div class="btns" style="justify-content:flex-start;margin-top:36px">
+      <button class="btn btn--dark">Dark button</button>
+      <button class="btn btn--gold">Gold button</button>
+    </div>
+  </div>
+</section>
+
+<!-- C · PALETTE + TAGLINES -->
+<section class="specs">
+  <div class="wrap">
+    <span class="label">Palette</span>
+    <h2>Brand dark + champagne gold</h2>
+    <p style="margin:-14px 0 24px;font-size:14px;color:rgba(255,255,255,.6)">Note: gold is for catching points only. This page overuses it to demo the palette.</p>
+    <div class="sw">
+      <div style="background:#181817"><b>Ink</b>#181817</div>
+      <div style="background:#0f0f0e"><b>Ink deep</b>#0F0F0E</div>
+      <div style="background:#ffffff;color:#181817"><b>Paper</b>#FFFFFF</div>
+      <div style="background:#f3efe6;color:#181817"><b>Ivory</b>#F3EFE6</div>
+      <div style="background:#f1e1b6;color:#181817"><b>Gold 1</b>#F1E1B6</div>
+      <div style="background:#d6b25e;color:#181817"><b>Gold 2</b>#D6B25E</div>
+      <div style="background:#a77c2c"><b>Gold 3</b>#A77C2C</div>
+    </div>
+    <span class="label">Tagline options</span>
+    <h2>Pick one</h2>
+    <div class="tags">
+      <div class="tag"><span>Transform Your <span class="gold-text">Digital Presence</span></span><small>Your pick</small></div>
+      <div class="tag"><span>Your Whole Digital Side, <span class="gold-text">Handled.</span></span><small>Full-service</small></div>
+      <div class="tag"><span>One Team. <span class="gold-text">Every Digital Craft.</span></span><small>Short</small></div>
+      <div class="tag"><span>Build It. Brand It. <span class="gold-text">Bring It to Life.</span></span><small>Playful</small></div>
+    </div>
+  </div>
+</section>
+
+<script>
+// Same idea as lozicore: motion can be switched off on weak devices.
+(function(){
+  try{
+    var weak = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2) ||
+               (navigator.deviceMemory && navigator.deviceMemory <= 2) ||
+               (navigator.connection && navigator.connection.saveData);
+    if(weak) document.documentElement.classList.add('no-motion');
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,134 @@
+/* ==========================================================================
+   Webket — base.css
+   Tokens, reset, typography, layout helpers, motion switches.
+   GOLD RULE: gold is for catching points only (one CTA, one key word, small accents).
+   Never fill whole sections or many elements with it.
+   ========================================================================== */
+
+:root {
+  /* Brand */
+  --ink: #181817;
+  --ink-deep: #0f0f0e;
+  --ink-soft: #232321;
+  --paper: #ffffff;
+  --ivory: #f3efe6;
+  --ivory-2: #e9e3d6;
+
+  /* Gold — use sparingly */
+  --gold-1: #f1e1b6;
+  --gold-2: #d6b25e;
+  --gold-3: #a77c2c;
+  --gold-grad: linear-gradient(135deg, var(--gold-1) 0%, var(--gold-2) 45%, var(--gold-3) 100%);
+
+  /* Text */
+  --text-on-dark: #ffffff;
+  --text-on-dark-soft: rgba(255, 255, 255, 0.66);
+  --text-on-light: #181817;
+  --text-on-light-soft: rgba(24, 24, 23, 0.65);
+
+  /* Lines */
+  --line-dark: rgba(255, 255, 255, 0.09);
+  --line-light: rgba(24, 24, 23, 0.1);
+
+  /* Shape */
+  --r-xl: 36px;
+  --r-lg: 28px;
+  --r-md: 20px;
+  --r-sm: 12px;
+  --r-pill: 999px;
+
+  /* Layout */
+  --wrap: 1180px;
+  --gutter: 24px;
+  --nav-h: 60px;
+  --nav-gap: 14px;
+  --header-h: 88px; /* nav height + gap + breathing room, used for scroll-padding */
+
+  /* Motion */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.3, 0.5, 1);
+
+  /* Type */
+  --font: "Alexandria", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* Reset */
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 24px); }
+body {
+  font-family: var(--font);
+  background: var(--ink-deep);
+  color: var(--text-on-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; padding: 0; }
+h1, h2, h3, h4 { line-height: 1.12; letter-spacing: -0.02em; font-weight: 700; }
+:focus-visible { outline: 2px solid var(--gold-2); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--gold-2); color: var(--ink); }
+
+/* EN/AR RULES (every file follows these):
+   1. Use logical properties only: margin-inline, padding-inline, inset-inline-start/end,
+      text-align: start/end, border-start-*. Never left/right.
+   2. Directional icons (arrows, chevrons) flip in RTL: use .flip-rtl.
+   3. No letter-spacing or uppercase on Arabic: it breaks letter joining. */
+[dir="rtl"] { --dir: -1; } /* -1 flips anything that moves sideways (marquees, offsets) */
+:lang(ar) { --font: "Alexandria", "Segoe UI", Tahoma, sans-serif; }
+:lang(ar) body { line-height: 1.8; }
+:lang(ar) h1, :lang(ar) h2, :lang(ar) h3, :lang(ar) h4 { line-height: 1.3; letter-spacing: 0; }
+:lang(ar) .eyebrow { letter-spacing: 0; text-transform: none; font-size: 13px; }
+[dir="rtl"] .flip-rtl { transform: scaleX(-1); }
+
+/* Accessibility */
+.skip-link {
+  position: absolute; inset-inline-start: 16px; top: -60px; z-index: 200;
+  background: var(--paper); color: var(--ink); padding: 10px 18px; border-radius: var(--r-pill);
+  transition: top 0.2s;
+}
+.skip-link:focus { top: 16px; }
+.sr-only {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Layout */
+.wrap { width: 100%; max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
+.section { position: relative; padding-block: clamp(72px, 10vw, 128px); }
+
+/* Surfaces: dark and light sections simply follow each other. Never overlap a section onto the previous one. */
+.s-dark { background: var(--ink); color: var(--text-on-dark); }
+.s-deep { background: var(--ink-deep); color: var(--text-on-dark); }
+.s-light { background: var(--ivory); color: var(--text-on-light); }
+/* Dusk: a gently lifted dark, for sections that follow the hero so the eye never jumps from dark straight to light */
+.s-dusk { background: linear-gradient(180deg, #1f1f1e 0%, #181817 100%); color: var(--text-on-dark); border-top: 1px solid var(--line-dark); }
+
+/* Type helpers */
+.eyebrow { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; opacity: 0.7; }
+.lead { font-size: clamp(16px, 1.6vw, 19px); font-weight: 300; color: var(--text-on-dark-soft); max-width: 60ch; }
+.s-light .lead { color: var(--text-on-light-soft); }
+.gold-text { background: var(--gold-grad); -webkit-background-clip: text; background-clip: text; color: transparent; padding-block: 0.15em; /* keeps Arabic descenders from clipping */ }
+.s-light .gold-text { background: none; color: var(--gold-3); }
+
+/* Scroll reveal (only active when JS runs and motion is allowed) */
+.js [data-reveal] {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+  transition-delay: var(--d, 0s);
+}
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+
+/* Motion off: user preference OR weak device (class set in <head>) */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .js [data-reveal] { opacity: 1; transform: none; }
+}
+.no-motion { scroll-behavior: auto; }
+.no-motion *, .no-motion *::before, .no-motion *::after { animation: none !important; transition: none !important; }
+.no-motion [data-reveal] { opacity: 1 !important; transform: none !important; }
